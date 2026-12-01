@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Talk About This — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 64rem) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 54rem) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .overlap-hero-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .mode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 38rem) {
+  .grid-3,
+  .grid-4,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-bar-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .cat-bar-row .cat-bar-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .live-summary-bar {
+    position: static;
+  }
+
+  .inline-input-row {
+    flex-direction: column;
+  }
+
+  .theme-label {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .chip,
+  .tab-btn,
+  .action-icon-btn,
+  .nav-link {
+    min-block-size: 2.75rem;
+  }
+}

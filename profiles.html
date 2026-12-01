@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    {
+      try {
+        const s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+          document.documentElement.classList.add('theme-' + s);
+        }
+      } catch (e) {}
+    }
+  </script>
+  <title>Create Profiles — Talk About This</title>
+  <meta name="description" content="Enter two independent profiles with hobbies, music, movies, sports, travel, food, tech, passions, and topics to discover your overlap.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="" class="brand-logo" width="34" height="34">
+        <span>Talk About This</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="profiles.html" class="nav-link" aria-current="page">Create Profiles</a></li>
+          <li><a href="overlap.html" class="nav-link">Overlap Dashboard</a></li>
+          <li><a href="conversation.html" class="nav-link">Conversations</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch color theme">
+          <svg data-icon-moon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg data-icon-sun class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <span class="theme-label" data-theme-label>Dark Mode</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" data-mobile-menu-btn aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Mobile navigation">
+    <ul class="stack-sm">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="profiles.html" class="nav-link" aria-current="page">Create Profiles</a></li>
+      <li><a href="overlap.html" class="nav-link">Overlap Dashboard</a></li>
+      <li><a href="conversation.html" class="nav-link">Conversations</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content" data-page="profiles" class="section-pad">
+    <div class="container stack-lg">
+      <!-- Page Header + Quick Actions -->
+      <div class="cluster" style="justify-content: space-between; align-items: flex-end; gap:1rem;">
+        <div class="stack-sm" style="max-inline-size:42rem;">
+          <span class="badge badge-brand" style="inline-size:fit-content;">Step 1 &bull; Independent Profiles</span>
+          <h1>Who Is Talking Today?</h1>
+          <p>
+            Each person enters their name and picks interests across 9 categories—or adds custom interests. Use <strong>Hide Picks</strong> if you are sharing one screen!
+          </p>
+        </div>
+
+        <div class="cluster">
+          <button type="button" class="btn btn-soft btn-sm" data-load-sample="aaravMaya">Sample: Aarav &amp; Maya</button>
+          <button type="button" class="btn btn-soft btn-sm" data-load-sample="rohanZoya">Sample: Rohan &amp; Zoya</button>
+          <button type="button" id="open-reset-btn" class="btn btn-danger-outline btn-sm">Clear Data</button>
+        </div>
+      </div>
+
+      <form id="profiles-form" novalidate>
+        <div id="profiles-validation-summary" class="card-subtle field-error hidden" role="alert" aria-live="polite" style="margin-block-end:1.25rem;"></div>
+
+        <div class="grid-2">
+          <!-- PERSON A CARD -->
+          <section id="card-personA" class="card profile-card" aria-labelledby="heading-personA">
+            <div class="profile-card-header">
+              <div class="cluster">
+                <span class="avatar-dot avatar-a" data-avatar="personA" aria-hidden="true">A</span>
+                <div>
+                  <h2 id="heading-personA" style="font-size:1.2rem;">Person A</h2>
+                  <div class="field-hint" data-count="personA">0 interests &bull; 0 to explore</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-privacy-toggle="personA" aria-pressed="false">Hide Picks</button>
+            </div>
+
+            <div class="privacy-mask hidden" data-privacy-mask="personA">
+              <div class="stack-sm" style="align-items:center;">
+                <strong>Person A’s selections are hidden</strong>
+                <p class="field-hint">Hand the device to Person B so they can pick independently, or click below to edit again.</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-unmask-btn="personA">Show Person A’s Picks</button>
+              </div>
+            </div>
+
+            <div class="stack-md" data-card-body="personA">
+              <div class="field">
+                <label for="name-personA">Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="name-personA" name="nameA" data-name-input="personA" placeholder="e.g., Aarav" maxlength="40" required aria-describedby="hint-nameA error-nameA">
+                <span id="hint-nameA" class="field-hint">First name or nickname is enough.</span>
+                <span id="error-nameA" class="field-error hidden" data-error-name="personA" aria-live="polite"></span>
+              </div>
+
+              <div class="stack-sm">
+                <span style="font-size:0.875rem; font-weight:600;">Picking Mode</span>
+                <div class="cluster" role="group" aria-label="Person A picking mode">
+                  <button type="button" class="tab-btn is-active" data-pick-mode="personA" data-mode-val="interests" aria-pressed="true">I Enjoy This (✓)</button>
+                  <button type="button" class="tab-btn" data-pick-mode="personA" data-mode-val="explore" aria-pressed="false">Want to Explore (★)</button>
+                </div>
+              </div>
+
+              <div class="stack-sm">
+                <span style="font-size:0.875rem; font-weight:600;">Filter by Category</span>
+                <div class="tab-bar" data-cat-tabs="personA"></div>
+              </div>
+
+              <div class="stack-sm">
+                <span style="font-size:0.875rem; font-weight:600;">Tap Interests to Select</span>
+                <div class="chip-grid" data-chip-bank="personA"></div>
+                <span class="field-error hidden" data-error-interests="personA" aria-live="polite"></span>
+              </div>
+
+              <fieldset class="card-subtle stack-sm" style="border:1px solid var(--border-subtle);">
+                <legend style="font-size:0.85rem; font-weight:600; padding-inline:0.4rem;">Add Custom Interest</legend>
+                <div class="inline-input-row">
+                  <label for="custom-input-personA" class="sr-only">Custom interest for Person A</label>
+                  <input type="text" id="custom-input-personA" data-custom-input="personA" placeholder="e.g., Formula 1, Pottery, Jazz..." maxlength="40">
+                  <label for="custom-cat-personA" class="sr-only">Category for custom interest</label>
+                  <select id="custom-cat-personA" data-custom-cat="personA"></select>
+                  <button type="button" class="btn btn-soft btn-sm" data-custom-add="personA">+ Add</button>
+                </div>
+                <span class="field-error hidden" data-custom-error="personA" aria-live="polite"></span>
+              </fieldset>
+
+              <div class="stack-sm">
+                <strong style="font-size:0.875rem;">Selected Interests</strong>
+                <div class="chip-grid" data-selected-enjoy="personA"></div>
+              </div>
+
+              <div class="stack-sm">
+                <strong style="font-size:0.875rem;">Want to Explore (Discovery)</strong>
+                <div class="chip-grid" data-selected-explore="personA"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PERSON B CARD -->
+          <section id="card-personB" class="card profile-card" aria-labelledby="heading-personB">
+            <div class="profile-card-header">
+              <div class="cluster">
+                <span class="avatar-dot avatar-b" data-avatar="personB" aria-hidden="true">B</span>
+                <div>
+                  <h2 id="heading-personB" style="font-size:1.2rem;">Person B</h2>
+                  <div class="field-hint" data-count="personB">0 interests &bull; 0 to explore</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-privacy-toggle="personB" aria-pressed="false">Hide Picks</button>
+            </div>
+
+            <div class="privacy-mask hidden" data-privacy-mask="personB">
+              <div class="stack-sm" style="align-items:center;">
+                <strong>Person B’s selections are hidden</strong>
+                <p class="field-hint">Hand the device back or click below when you’re ready to reveal or edit.</p>
+                <button type="button" class="btn btn-secondary btn-sm" data-unmask-btn="personB">Show Person B’s Picks</button>
+              </div>
+            </div>
+
+            <div class="stack-md" data-card-body="personB">
+              <div class="field">
+                <label for="name-personB">Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="name-personB" name="nameB" data-name-input="personB" placeholder="e.g., Maya" maxlength="40" required aria-describedby="hint-nameB error-nameB">
+                <span id="hint-nameB" class="field-hint">First name or nickname is enough.</span>
+                <span id="error-nameB" class="field-error hidden" data-error-name="personB" aria-live="polite"></span>
+              </div>
+
+              <div class="stack-sm">
+                <span style="font-size:0.875rem; font-weight:600;">Picking Mode</span>
+                <div class="cluster" role="group" aria-label="Person B picking mode">
+                  <button type="button" class="tab-btn is-active" data-pick-mode="personB" data-mode-val="interests" aria-pressed="true">I Enjoy This (✓)</button>
+                  <button type="button" class="tab-btn" data-pick-mode="personB" data-mode-val="explore" aria-pressed="false">Want to Explore (★)</button>
+                </div>
+              </div>
+
+              <div class="stack-sm">
+                <span style="font-size:0.875rem; font-weight:600;">Filter by Category</span>
+                <div class="tab-bar" data-cat-tabs="personB"></div>
+              </div>
+
+              <div class="stack-sm">
+                <span style="font-size:0.875rem; font-weight:600;">Tap Interests to Select</span>
+                <div class="chip-grid" data-chip-bank="personB"></div>
+                <span class="field-error hidden" data-error-interests="personB" aria-live="polite"></span>
+              </div>
+
+              <fieldset class="card-subtle stack-sm" style="border:1px solid var(--border-subtle);">
+                <legend style="font-size:0.85rem; font-weight:600; padding-inline:0.4rem;">Add Custom Interest</legend>
+                <div class="inline-input-row">
+                  <label for="custom-input-personB" class="sr-only">Custom interest for Person B</label>
+                  <input type="text" id="custom-input-personB" data-custom-input="personB" placeholder="e.g., Stargazing, Ceramics, Chess..." maxlength="40">
+                  <label for="custom-cat-personB" class="sr-only">Category for custom interest</label>
+                  <select id="custom-cat-personB" data-custom-cat="personB"></select>
+                  <button type="button" class="btn btn-soft btn-sm" data-custom-add="personB">+ Add</button>
+                </div>
+                <span class="field-error hidden" data-custom-error="personB" aria-live="polite"></span>
+              </fieldset>
+
+              <div class="stack-sm">
+                <strong style="font-size:0.875rem;">Selected Interests</strong>
+                <div class="chip-grid" data-selected-enjoy="personB"></div>
+              </div>
+
+              <div class="stack-sm">
+                <strong style="font-size:0.875rem;">Want to Explore (Discovery)</strong>
+                <div class="chip-grid" data-selected-explore="personB"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky Real-time Overlap Summary Bar -->
+        <div class="live-summary-bar" aria-live="polite">
+          <div class="cluster" style="gap:1rem;">
+            <div>
+              <div class="field-hint">Live Calculated Overlap</div>
+              <strong id="live-overlap-percent" class="tabular-nums" style="font-size:1.5rem; color:var(--brand-text);">0%</strong>
+            </div>
+            <div style="border-inline-start:1px solid var(--border-subtle); padding-inline-start:1rem;">
+              <div style="font-size:0.875rem; font-weight:600;">Connection Pulse</div>
+              <div id="live-overlap-stats" class="field-hint">0 exact &bull; 0 related &bull; 0 discovery</div>
+            </div>
+          </div>
+
+          <div class="cluster">
+            <button type="submit" class="btn btn-primary btn-lg">Discover Our Overlap →</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Native Confirmation Dialog for Clearing Data -->
+  <dialog id="reset-profiles-dialog" class="app-dialog" aria-labelledby="reset-dialog-title">
+    <div class="stack-md">
+      <h2 id="reset-dialog-title" style="font-size:1.3rem;">Clear All Saved Data?</h2>
+      <p>This will erase both profiles, calculated matches, saved questions, and your conversation journey from browser localStorage.</p>
+      <div class="cluster" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="this.closest('dialog').close()">Cancel</button>
+        <button type="button" id="confirm-reset-btn" class="btn btn-primary btn-sm">Yes, Clear Everything</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-block-start:0;">
+      <span>PS 04 &ndash; Talk About This &bull; Saved automatically to browser localStorage</span>
+      <div class="cluster" style="gap:1rem;">
+        <a href="overlap.html">Overlap Dashboard</a>
+        <a href="conversation.html">Conversations</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/matching.js"></script>
+  <script defer src="js/questions.js"></script>
+  <script defer src="js/profiles.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
